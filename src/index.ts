@@ -6,6 +6,7 @@ import { RankRoleConfig } from "./config/roles.config";
 import nodeCron from "node-cron";
 import { EnvoieSondageDispos } from "./func-utils/func-utils";
 import lastUpdate from "./commands/lastUpdate";
+import { startTwitch } from "./config/twitch";
 import ping from "./commands/ping";
 require('dotenv').config();
 
@@ -21,6 +22,10 @@ client.on('clientReady', () => {
     })
 
     console.log(`Logged in as ${client.user.tag}!`);
+
+    startTwitch(client).then(() => {
+        console.log('[Twitch] Surveillance démarrée');
+    }).catch(console.error);
 
 });
 
